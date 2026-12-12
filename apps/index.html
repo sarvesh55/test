@@ -1,0 +1,1303 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
+  
+  <!-- PWA & Android APK / Capacitor / TWA Ready Meta Tags -->
+  <meta name="theme-color" content="#0A192F" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="LLA Advisory" />
+  <meta name="application-name" content="LLA — Ledger & Law Advisory" />
+  <meta name="description" content="LLA — Ledger & Law Advisory. Company Secretary led Income Tax Return (ITR-1 to ITR-4), GST, and Corporate Regulatory Compliance practice." />
+  
+  <!-- Dynamic Inline Web App Manifest for PWA / TWA APK Packaging -->
+  <link rel="manifest" id="pwa-manifest" />
+
+  <title>LLA — Ledger & Law Advisory | CS-Led Tax & Corporate Compliance</title>
+
+  <!-- Google Fonts: Inter & Playfair Display -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: {
+              950: '#060F1E',
+              900: '#0A192F',
+              800: '#112240',
+              700: '#1D3557',
+            },
+            gold: {
+              400: '#EAB308',
+              500: '#C59B27',
+              600: '#B45309',
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            serif: ['Playfair Display', 'Georgia', 'serif'],
+          },
+          boxShadow: {
+            'executive': '0 20px 40px -15px rgba(10, 25, 47, 0.12)',
+            'gold-glow': '0 10px 25px -5px rgba(197, 155, 39, 0.35)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Safe Area Insets for Mobile App / APK WebViews (Notch & Gesture Bar) */
+    :root {
+      --sat: env(safe-area-inset-top, 0px);
+      --sab: env(safe-area-inset-bottom, 0px);
+      --sal: env(safe-area-inset-left, 0px);
+      --sar: env(safe-area-inset-right, 0px);
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      padding-top: var(--sat);
+      padding-bottom: calc(74px + var(--sab)); /* Space for mobile bottom app bar */
+      -webkit-tap-highlight-color: transparent;
+      overflow-x: hidden;
+    }
+
+    @media (min-width: 768px) {
+      body {
+        padding-bottom: 0px;
+      }
+    }
+
+    .safe-top {
+      padding-top: var(--sat);
+    }
+
+    .safe-bottom {
+      padding-bottom: var(--sab);
+    }
+
+    /* Subtle Executive Grid Pattern */
+    .bg-executive-grid {
+      background-color: #0A192F;
+      background-image: 
+        radial-gradient(circle at 85% 15%, rgba(197, 155, 39, 0.14) 0%, transparent 45%),
+        radial-gradient(circle at 15% 85%, rgba(29, 53, 87, 0.6) 0%, transparent 50%),
+        linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+    }
+
+    /* Glassmorphism Utilities */
+    .glass-nav {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+
+    .glass-dark {
+      background: rgba(17, 34, 64, 0.72);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    /* Touch target minimum 44px */
+    .tap-target {
+      min-height: 44px;
+      min-width: 44px;
+    }
+
+    /* Smooth pulse for WhatsApp FAB */
+    @keyframes pulse-ring {
+      0% { transform: scale(0.95); opacity: 0.75; }
+      70% { transform: scale(1.25); opacity: 0; }
+      100% { transform: scale(1.25); opacity: 0; }
+    }
+    .whatsapp-pulse::before {
+      content: '';
+      position: absolute;
+      inset: -4px;
+      border-radius: 9999px;
+      background: #25D366;
+      z-index: -1;
+      animation: pulse-ring 2.2s cubic-bezier(0.24, 0, 0.38, 1) infinite;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-amber-200 selection:text-navy-900">
+
+  <!-- ==================== STICKY TOP HEADER (DESKTOP & MOBILE APP BAR) ==================== -->
+  <header class="sticky top-0 z-40 glass-nav border-b border-slate-200/80 safe-top transition-all">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 md:h-20">
+        
+        <!-- Brand Logo -->
+        <a href="#top" class="flex items-center gap-3 group focus:outline-none">
+          <!-- Custom Inline SVG Monogram Emblem -->
+          <div class="w-10 h-10 md:w-11 md:h-11 rounded-xl bg-navy-900 flex items-center justify-center shadow-md border border-gold-500/40 group-hover:border-gold-500 transition-colors">
+            <svg class="w-6 h-6 text-gold-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3v18" />
+              <path d="M5 7h14" />
+              <path d="M5 7l-2.5 6h5L5 7z" />
+              <path d="M19 7l-2.5 6h5L19 7z" />
+              <path d="M8 21h8" />
+            </svg>
+          </div>
+          <div>
+            <div class="flex items-center gap-1.5">
+              <span class="font-serif text-xl md:text-2xl font-bold tracking-tight text-navy-900">LLA</span>
+              <span class="hidden sm:inline-block h-4 w-[1.5px] bg-gold-500"></span>
+              <span class="hidden sm:inline-block text-xs font-semibold uppercase tracking-widest text-slate-600">Ledger &amp; Law Advisory</span>
+            </div>
+            <p class="text-[11px] sm:hidden font-medium text-slate-500 leading-none">Ledger &amp; Law Advisory</p>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-600">
+          <a href="#itr-finder" class="hover:text-navy-900 transition-colors py-2">ITR Finder</a>
+          <a href="#pricing" class="hover:text-navy-900 transition-colors py-2">ITR Rate Card</a>
+          <a href="#services" class="hover:text-navy-900 transition-colors py-2">CS &amp; GST Practice</a>
+          <a href="#process" class="hover:text-navy-900 transition-colors py-2">Process</a>
+          <a href="#faq" class="hover:text-navy-900 transition-colors py-2">FAQs</a>
+        </nav>
+
+        <!-- Primary CTA Buttons -->
+        <div class="flex items-center gap-2.5">
+          <button onclick="openChecklistModal()" class="hidden lg:inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold text-navy-900 bg-slate-100 hover:bg-slate-200 transition-all tap-target">
+            <svg class="w-4 h-4 text-gold-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+            Doc Checklist
+          </button>
+
+          <a href="https://wa.me/919681730370?text=Hello%20LLA%20(Ledger%20%26%20Law%20Advisory)%2C%20I%20would%20like%20professional%20assistance%20with%20my%20Income%20Tax%20Return%20%2F%20Compliance." 
+             target="_blank" rel="noopener noreferrer"
+             class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold text-white bg-navy-900 hover:bg-navy-800 shadow-sm hover:shadow-md border border-gold-500/30 transition-all tap-target">
+            <svg class="w-4 h-4 text-[#25D366]" fill="currentColor" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zM12 2C6.477 2 2 6.477 2 12c0 1.89.525 3.66 1.438 5.168L2 22l4.978-1.418C8.445 21.468 10.163 22 12 22c5.523 0 10-4.477 10-10S17.523 2 12 2z"/></svg>
+            <span>WhatsApp Us</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== HERO SECTION ==================== -->
+  <section id="top" class="bg-executive-grid text-white relative overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-24 relative z-10">
+      <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        
+        <!-- Left Column: Value Proposition -->
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full glass-dark border border-gold-500/40 text-gold-400 text-xs font-semibold tracking-wider uppercase">
+            <span class="w-2 h-2 rounded-full bg-gold-400 animate-pulse"></span>
+            Company Secretary (CS) Led Advisory Practice
+          </div>
+
+          <h1 class="font-serif text-3xl sm:text-5xl lg:text-[3.4rem] font-bold leading-[1.15] tracking-tight text-white">
+            Precision Tax Filing, <br class="hidden sm:block" />
+            <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-300 via-gold-400 to-amber-500">
+              Corporate Governance
+            </span>
+            &amp; Regulatory Compliance.
+          </h1>
+
+          <p class="text-slate-300 text-base sm:text-lg max-w-2xl leading-relaxed">
+            At <strong class="text-white font-semibold">LLA — Ledger &amp; Law Advisory</strong>, we file all four Income Tax Return forms (<span class="text-amber-300 font-medium">ITR-1, ITR-2, ITR-3 &amp; ITR-4</span>) alongside GST and MCA/ROC corporate compliances—backed by rigorous AIS/TIS reconciliation and legal precision.
+          </p>
+
+          <!-- Action Buttons -->
+          <div class="flex flex-col sm:flex-row gap-3.5 pt-2">
+            <a href="https://wa.me/919681730370?text=Hello%20LLA%20(Ledger%20%26%20Law%20Advisory)%2C%20I%20want%20to%20file%20my%20ITR.%20Please%20guide%20me%20with%20the%20documents%20and%20fee." 
+               target="_blank" rel="noopener noreferrer"
+               class="inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-xl bg-[#25D366] hover:bg-[#20bd5a] text-navy-950 font-bold text-base shadow-lg transition-all transform hover:-translate-y-0.5 tap-target">
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zM12 2C6.477 2 2 6.477 2 12c0 1.89.525 3.66 1.438 5.168L2 22l4.978-1.418C8.445 21.468 10.163 22 12 22c5.523 0 10-4.477 10-10S17.523 2 12 2z"/></svg>
+              Start Filing on WhatsApp
+            </a>
+
+            <a href="#itr-finder" 
+               class="inline-flex items-center justify-center gap-2 px-6 py-4 rounded-xl glass-dark hover:bg-navy-800 text-white font-semibold text-base border border-slate-600/70 transition-all tap-target">
+              <span>Find My ITR &amp; Fee</span>
+              <svg class="w-4 h-4 text-gold-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+            </a>
+          </div>
+
+          <!-- Trust Metrics Strip -->
+          <div class="grid grid-cols-3 gap-4 pt-6 border-t border-slate-700/70">
+            <div>
+              <p class="text-xl sm:text-2xl font-bold text-white">ITR 1–4</p>
+              <p class="text-xs text-slate-400 mt-0.5">All Return Forms Covered</p>
+            </div>
+            <div>
+              <p class="text-xl sm:text-2xl font-bold text-gold-400">100%</p>
+              <p class="text-xs text-slate-400 mt-0.5">AIS / TIS 26AS Verified</p>
+            </div>
+            <div>
+              <p class="text-xl sm:text-2xl font-bold text-white">24 Hrs</p>
+              <p class="text-xs text-slate-400 mt-0.5">Fast Turnaround Filing</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Quick Executive Consultation Card -->
+        <div class="lg:col-span-5">
+          <div class="glass-dark rounded-2xl p-6 sm:p-8 border border-slate-700/80 shadow-2xl relative">
+            <div class="flex items-center justify-between mb-5">
+              <div>
+                <span class="text-xs font-semibold uppercase tracking-wider text-gold-400">Direct Desk</span>
+                <h2 class="text-xl font-bold text-white mt-0.5">Quick Tax &amp; Compliance Inquiry</h2>
+              </div>
+              <div class="w-10 h-10 rounded-full bg-gold-500/20 border border-gold-500/40 flex items-center justify-center text-gold-400">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+              </div>
+            </div>
+
+            <form id="heroQuickForm" onsubmit="handleHeroInquiry(event)" class="space-y-4">
+              <div>
+                <label for="clientName" class="block text-xs font-medium text-slate-300 mb-1.5">Full Name / Entity Name</label>
+                <input type="text" id="clientName" required placeholder="e.g., Rohan Verma" 
+                       class="w-full px-4 py-3 rounded-xl bg-navy-950/80 border border-slate-700 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-gold-500 transition-colors" />
+              </div>
+
+              <div>
+                <label for="serviceSelect" class="block text-xs font-medium text-slate-300 mb-1.5">Select Return / Advisory Service</label>
+                <select id="serviceSelect" 
+                        class="w-full px-4 py-3 rounded-xl bg-navy-950/80 border border-slate-700 text-white text-sm focus:outline-none focus:border-gold-500 transition-colors">
+                  <option value="ITR-1 (Sahaj) — Salaried / Pensioner (₹799 - ₹999)">ITR-1 (Sahaj) — Salaried / Pensioner (₹799 – ₹999)</option>
+                  <option value="ITR-2 — Capital Gains / Stocks / Multiple Properties (₹1,999 - ₹2,999)">ITR-2 — Capital Gains / Stocks / Properties (₹1,999 – ₹2,999)</option>
+                  <option value="ITR-3 — Business / F&O Trading / Professionals (₹3,499 - ₹4,999)">ITR-3 — Business / F&O / Professionals (₹3,499 – ₹4,999)</option>
+                  <option value="ITR-4 (Sugam) — Presumptive 44AD / 44ADA (₹1,499 - ₹1,999)">ITR-4 (Sugam) — Presumptive 44AD / 44ADA (₹1,499 – ₹1,999)</option>
+                  <option value="GST Registration & Return Filing">GST Registration &amp; Monthly/Quarterly Filing</option>
+                  <option value="Company Incorporation / MCA ROC Compliance">Company Incorporation / MCA ROC Compliance</option>
+                  <option value="Income Tax Notice / Scrutiny Reply">Income Tax Notice / Scrutiny Reply</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="clientQuery" class="block text-xs font-medium text-slate-300 mb-1.5">Brief Note (Optional)</label>
+                <input type="text" id="clientQuery" placeholder="e.g., Form 16 + Mutual Fund gains" 
+                       class="w-full px-4 py-3 rounded-xl bg-navy-950/80 border border-slate-700 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-gold-500 transition-colors" />
+              </div>
+
+              <button type="submit" 
+                      class="w-full py-3.5 px-5 rounded-xl bg-gradient-to-r from-amber-500 to-gold-500 hover:from-amber-400 hover:to-gold-400 text-navy-950 font-bold text-sm shadow-gold-glow transition-all flex items-center justify-center gap-2 tap-target">
+                <span>Send Inquiry via WhatsApp</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+              </button>
+            </form>
+
+            <div class="mt-4 pt-4 border-t border-slate-700/60 flex items-center justify-between text-xs text-slate-400">
+              <span>Direct Helpline:</span>
+              <a href="tel:+919681730370" class="text-white font-semibold hover:text-gold-400 transition-colors">+91 9681730370</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== INTERACTIVE ITR & FEE ESTIMATOR WIZARD ==================== -->
+  <section id="itr-finder" class="py-14 sm:py-20 bg-white border-b border-slate-200/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="text-center max-w-2xl mx-auto mb-10 sm:mb-12">
+        <span class="inline-block px-3 py-1 rounded-full bg-amber-50 text-amber-800 border border-amber-200 text-xs font-bold uppercase tracking-wider mb-3">
+          Smart Tax Diagnostic
+        </span>
+        <h2 class="font-serif text-2xl sm:text-4xl font-bold text-navy-900">
+          Find Your Exact ITR Form &amp; Fee
+        </h2>
+        <p class="text-slate-600 text-sm sm:text-base mt-3">
+          Select all your sources of income for the Financial Year. Our rule-engine immediately determines the mandatory ITR form, estimated fee, and required documents.
+        </p>
+      </div>
+
+      <div class="grid lg:grid-cols-12 gap-8 items-start">
+        
+        <!-- Left: Income Source Checkboxes -->
+        <div class="lg:col-span-7 bg-slate-50 rounded-2xl p-5 sm:p-7 border border-slate-200/90 shadow-sm">
+          <div class="flex items-center justify-between mb-4">
+            <h3 class="font-bold text-navy-900 text-base sm:text-lg">1. Select Your Income Sources</h3>
+            <button type="button" onclick="resetWizard()" class="text-xs font-semibold text-slate-500 hover:text-navy-900 underline">Reset</button>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-3" id="incomeOptions">
+            <!-- Option 1: Salary / Pension -->
+            <label class="cursor-pointer relative flex items-start gap-3 p-4 rounded-xl bg-white border-2 border-slate-200 hover:border-navy-700 transition-all select-none income-card">
+              <input type="checkbox" value="salary" checked onchange="calculateITR()" class="mt-1 w-4 h-4 accent-navy-900 rounded" />
+              <div>
+                <span class="block font-semibold text-sm text-navy-900">Salary / Pension</span>
+                <span class="block text-xs text-slate-500 mt-0.5">Form 16, allowances, bank interest</span>
+              </div>
+            </label>
+
+            <!-- Option 2: Single House Property -->
+            <label class="cursor-pointer relative flex items-start gap-3 p-4 rounded-xl bg-white border-2 border-slate-200 hover:border-navy-700 transition-all select-none income-card">
+              <input type="checkbox" value="single_house" onchange="calculateITR()" class="mt-1 w-4 h-4 accent-navy-900 rounded" />
+              <div>
+                <span class="block font-semibold text-sm text-navy-900">1 House Property / Home Loan</span>
+                <span class="block text-xs text-slate-500 mt-0.5">Rental income or Sec 24(b) interest</span>
+              </div>
+            </label>
+
+            <!-- Option 3: Multiple House Properties -->
+            <label class="cursor-pointer relative flex items-start gap-3 p-4 rounded-xl bg-white border-2 border-slate-200 hover:border-navy-700 transition-all select-none income-card">
+              <input type="checkbox" value="multi_house" onchange="calculateITR()" class="mt-1 w-4 h-4 accent-navy-900 rounded" />
+              <div>
+                <span class="block font-semibold text-sm text-navy-900">More than 1 House Property</span>
+                <span class="block text-xs text-slate-500 mt-0.5">Multiple residential/commercial properties</span>
+              </div>
+            </label>
+
+            <!-- Option 4: Capital Gains (Stocks / MF / Property) -->
+            <label class="cursor-pointer relative flex items-start gap-3 p-4 rounded-xl bg-white border-2 border-slate-200 hover:border-navy-700 transition-all select-none income-card">
+              <input type="checkbox" value="capital_gains" onchange="calculateITR()" class="mt-1 w-4 h-4 accent-navy-900 rounded" />
+              <div>
+                <span class="block font-semibold text-sm text-navy-900">Stocks, Mutual Funds &amp; Capital Gains</span>
+                <span class="block text-xs text-slate-500 mt-0.5">STCG / LTCG on shares, equity, property, crypto</span>
+              </div>
+            </label>
+
+            <!-- Option 5: Presumptive Business / Profession (44AD / 44ADA) -->
+            <label class="cursor-pointer relative flex items-start gap-3 p-4 rounded-xl bg-white border-2 border-slate-200 hover:border-navy-700 transition-all select-none income-card">
+              <input type="checkbox" value="presumptive" onchange="calculateITR()" class="mt-1 w-4 h-4 accent-navy-900 rounded" />
+              <div>
+                <span class="block font-semibold text-sm text-navy-900">Freelance / Small Business (44AD/ADA)</span>
+                <span class="block text-xs text-slate-500 mt-0.5">Presumptive taxation (Turnover &lt; ₹2Cr/₹75L)</span>
+              </div>
+            </label>
+
+            <!-- Option 6: Regular Business / F&O / Audit -->
+            <label class="cursor-pointer relative flex items-start gap-3 p-4 rounded-xl bg-white border-2 border-slate-200 hover:border-navy-700 transition-all select-none income-card">
+              <input type="checkbox" value="business_fno" onchange="calculateITR()" class="mt-1 w-4 h-4 accent-navy-900 rounded" />
+              <div>
+                <span class="block font-semibold text-sm text-navy-900">F&amp;O Trading / Regular Business</span>
+                <span class="block text-xs text-slate-500 mt-0.5">Intraday, Futures &amp; Options, P&amp;L Balance Sheet</span>
+              </div>
+            </label>
+
+            <!-- Option 7: Foreign Assets / Directorship -->
+            <label class="cursor-pointer relative flex items-start gap-3 p-4 rounded-xl bg-white border-2 border-slate-200 hover:border-navy-700 transition-all select-none income-card">
+              <input type="checkbox" value="foreign_director" onchange="calculateITR()" class="mt-1 w-4 h-4 accent-navy-900 rounded" />
+              <div>
+                <span class="block font-semibold text-sm text-navy-900">Company Director / Unlisted Shares</span>
+                <span class="block text-xs text-slate-500 mt-0.5">DIN holder, ESOPs, or Foreign Assets</span>
+              </div>
+            </label>
+
+            <!-- Option 8: Income Above ₹50 Lakhs -->
+            <label class="cursor-pointer relative flex items-start gap-3 p-4 rounded-xl bg-white border-2 border-slate-200 hover:border-navy-700 transition-all select-none income-card">
+              <input type="checkbox" value="above_50l" onchange="calculateITR()" class="mt-1 w-4 h-4 accent-navy-900 rounded" />
+              <div>
+                <span class="block font-semibold text-sm text-navy-900">Total Income Above ₹50 Lakhs</span>
+                <span class="block text-xs text-slate-500 mt-0.5">Requires Schedule AL (Assets &amp; Liabilities)</span>
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <!-- Right: Live Recommendation Card -->
+        <div class="lg:col-span-5 bg-navy-900 text-white rounded-2xl p-6 sm:p-8 shadow-executive border border-navy-700 sticky top-24">
+          <div class="flex items-center justify-between pb-4 border-b border-slate-700/80">
+            <span class="text-xs font-bold uppercase tracking-wider text-gold-400">Recommended Filing</span>
+            <span id="wizardBadge" class="px-3 py-1 rounded-full bg-gold-500/20 text-gold-400 border border-gold-500/40 text-xs font-bold">
+              Salaried Plan
+            </span>
+          </div>
+
+          <div class="mt-5">
+            <div class="flex items-baseline justify-between gap-2">
+              <h3 id="wizardFormTitle" class="font-serif text-3xl font-bold text-white">ITR-1 (Sahaj)</h3>
+              <div class="text-right">
+                <span class="text-xs text-slate-400 block">Estimated Fee</span>
+                <span id="wizardFee" class="text-2xl font-extrabold text-gold-400">₹799 – ₹999</span>
+              </div>
+            </div>
+            <p id="wizardDescription" class="text-slate-300 text-sm mt-2 leading-relaxed">
+              Applicable for Resident Individuals having total income up to ₹50 Lakhs from Salary, Pension, One House Property, and Other Sources (Interest/Dividend).
+            </p>
+          </div>
+
+          <!-- Required Documents Dynamic List -->
+          <div class="mt-6 bg-navy-950/70 rounded-xl p-4 border border-slate-800">
+            <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2.5">Key Documents Needed:</h4>
+            <ul id="wizardDocs" class="space-y-2 text-xs sm:text-sm text-slate-200">
+              <li class="flex items-center gap-2"><span class="text-gold-400">✓</span> PAN, Aadhaar &amp; Bank Account Details</li>
+              <li class="flex items-center gap-2"><span class="text-gold-400">✓</span> Form 16 (Part A &amp; Part B) from Employer</li>
+              <li class="flex items-center gap-2"><span class="text-gold-400">✓</span> Form 26AS, AIS &amp; TIS Statements</li>
+              <li class="flex items-center gap-2"><span class="text-gold-400">✓</span> Tax Saving Proofs (80C, 80D, Home Loan Cert.)</li>
+            </ul>
+          </div>
+
+          <!-- Action Button -->
+          <div class="mt-6">
+            <a id="wizardWhatsAppBtn" 
+               href="https://wa.me/919681730370?text=Hello%20LLA%2C%20I%20checked%20the%20ITR%20Finder%20and%20need%20to%20file%20ITR-1%20(Sahaj).%20Please%20share%20next%20steps." 
+               target="_blank" rel="noopener noreferrer"
+               class="w-full py-3.5 px-5 rounded-xl bg-[#25D366] hover:bg-[#20bd5a] text-navy-950 font-bold text-sm shadow-lg transition-all flex items-center justify-center gap-2 tap-target">
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zM12 2C6.477 2 2 6.477 2 12c0 1.89.525 3.66 1.438 5.168L2 22l4.978-1.418C8.445 21.468 10.163 22 12 22c5.523 0 10-4.477 10-10S17.523 2 12 2z"/></svg>
+              <span id="wizardBtnText">Book ITR-1 on WhatsApp</span>
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== TRANSPARENT ITR PRICING & RATE CARD (ITR-1 TO ITR-4) ==================== -->
+  <section id="pricing" class="py-16 sm:py-24 bg-slate-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
+        <span class="inline-block px-3 py-1 rounded-full bg-navy-900/5 text-navy-900 border border-navy-900/15 text-xs font-bold uppercase tracking-wider mb-3">
+          Transparent Professional Fee Schedule
+        </span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-navy-900">
+          Income Tax Return (ITR 1–4) Rate Card
+        </h2>
+        <p class="text-slate-600 text-sm sm:text-base mt-3">
+          Clear, upfront professional fees with zero hidden charges. Every filing includes Old vs. New Tax Regime comparison, AIS/TIS reconciliation, and post-filing support.
+        </p>
+      </div>
+
+      <!-- 4 ITR Cards Grid -->
+      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-7">
+        
+        <!-- CARD 1: ITR-1 (SAHAJ) -->
+        <div class="bg-white rounded-2xl p-6 sm:p-7 border border-slate-200/90 shadow-sm hover:shadow-executive transition-all flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="px-3 py-1 rounded-lg bg-slate-100 text-navy-900 font-bold text-xs tracking-wide">ITR-1 (SAHAJ)</span>
+              <span class="text-xs font-medium text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full">Salaried</span>
+            </div>
+            <h3 class="text-lg font-bold text-navy-900">Salaried &amp; Pensioners</h3>
+            <p class="text-xs text-slate-500 mt-1">For Resident Individuals with total income up to ₹50 Lakhs.</p>
+            
+            <div class="my-5 pb-5 border-b border-slate-100">
+              <div class="flex items-baseline gap-1">
+                <span class="text-3xl font-extrabold text-navy-900">₹799</span>
+                <span class="text-sm font-semibold text-slate-500">– ₹999</span>
+              </div>
+              <span class="text-[11px] text-slate-400">Inclusive of Regime Optimization</span>
+            </div>
+
+            <ul class="space-y-2.5 text-xs sm:text-sm text-slate-600 mb-6">
+              <li class="flex items-start gap-2">
+                <svg class="w-4 h-4 text-gold-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                <span>Single or Multiple Form-16</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <svg class="w-4 h-4 text-gold-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                <span>1 House Property / Home Loan Interest</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <svg class="w-4 h-4 text-gold-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                <span>Savings, FD Interest &amp; Dividends</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <svg class="w-4 h-4 text-gold-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                <span>Chapter VI-A Deductions (80C/80D)</span>
+              </li>
+            </ul>
+          </div>
+
+          <a href="https://wa.me/919681730370?text=Hello%20LLA%20(Ledger%20%26%20Law%20Advisory)%2C%20I%20would%20like%20to%20book%20ITR-1%20(Sahaj)%20filing%20(Fee%3A%20%E2%82%B9799%20-%20%E2%82%B9999)." 
+             target="_blank" rel="noopener noreferrer"
+             class="w-full py-3 px-4 rounded-xl bg-navy-900 hover:bg-navy-800 text-white font-semibold text-xs sm:text-sm text-center transition-colors flex items-center justify-center gap-2 tap-target">
+            <span>File ITR-1 on WhatsApp</span>
+          </a>
+        </div>
+
+        <!-- CARD 2: ITR-4 (SUGAM) - POPULAR FOR SMALL BUSINESSES -->
+        <div class="bg-white rounded-2xl p-6 sm:p-7 border border-slate-200/90 shadow-sm hover:shadow-executive transition-all flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="px-3 py-1 rounded-lg bg-amber-50 text-amber-800 border border-amber-200 font-bold text-xs tracking-wide">ITR-4 (SUGAM)</span>
+              <span class="text-xs font-medium text-amber-800 bg-amber-100/70 px-2.5 py-0.5 rounded-full">Presumptive</span>
+            </div>
+            <h3 class="text-lg font-bold text-navy-900">Small Business &amp; Freelancers</h3>
+            <p class="text-xs text-slate-500 mt-1">For Presumptive Taxation under Sec 44AD, 44ADA &amp; 44AE.</p>
+            
+            <div class="my-5 pb-5 border-b border-slate-100">
+              <div class="flex items-baseline gap-1">
+                <span class="text-3xl font-extrabold text-navy-900">₹1,499</span>
+                <span class="text-sm font-semibold text-slate-500">– ₹1,999</span>
+              </div>
+              <span class="text-[11px] text-slate-400">No Detailed Bookkeeping Needed</span>
+            </div>
+
+            <ul class="space-y-2.5 text-xs sm:text-sm text-slate-600 mb-6">
+              <li class="flex items-start gap-2">
+                <svg class="w-4 h-4 text-gold-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                <span>Traders &amp; Shopkeepers (Sec 44AD)</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <svg class="w-4 h-4 text-gold-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                <span>Doctors, Engineers, IT Consultants (44ADA)</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <svg class="w-4 h-4 text-gold-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                <span>Bank Turnover &amp; GST Reconciliation</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <svg class="w-4 h-4 text-gold-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                <span>Salary + Presumptive Income Combined</span>
+              </li>
+            </ul>
+          </div>
+
+          <a href="https://wa.me/919681730370?text=Hello%20LLA%20(Ledger%20%26%20Law%20Advisory)%2C%20I%20would%20like%20to%20book%20ITR-4%20(Sugam)%20filing%20(Fee%3A%20%E2%82%B91%2C499%20-%20%E2%82%B91%2C999)." 
+             target="_blank" rel="noopener noreferrer"
+             class="w-full py-3 px-4 rounded-xl bg-navy-900 hover:bg-navy-800 text-white font-semibold text-xs sm:text-sm text-center transition-colors flex items-center justify-center gap-2 tap-target">
+            <span>File ITR-4 on WhatsApp</span>
+          </a>
+        </div>
+
+        <!-- CARD 3: ITR-2 (HIGHLIGHTED EXECUTIVE PLAN) -->
+        <div class="bg-navy-900 text-white rounded-2xl p-6 sm:p-7 border-2 border-gold-500 shadow-executive relative flex flex-col justify-between">
+          <div class="absolute -top-3.5 right-5 px-3 py-0.5 rounded-full bg-gradient-to-r from-amber-400 to-gold-500 text-navy-950 font-extrabold text-[11px] uppercase tracking-wider shadow">
+            Most Popular
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="px-3 py-1 rounded-lg bg-gold-500/20 text-gold-400 border border-gold-500/40 font-bold text-xs tracking-wide">ITR-2</span>
+              <span class="text-xs font-medium text-amber-300">Investors &amp; NRIs</span>
+            </div>
+            <h3 class="text-lg font-bold text-white">Capital Gains &amp; Multiple Assets</h3>
+            <p class="text-xs text-slate-300 mt-1">For Individuals &amp; HUFs with Equity, Mutual Funds, or Property Gains.</p>
+            
+            <div class="my-5 pb-5 border-b border-slate-700/80">
+              <div class="flex items-baseline gap-1">
+                <span class="text-3xl font-extrabold text-gold-400">₹1,999</span>
+                <span class="text-sm font-semibold text-slate-300">– ₹2,999</span>
+              </div>
+              <span class="text-[11px] text-slate-400">Includes Broker Tax P&amp;L Consolidation</span>
+            </div>
+
+            <ul class="space-y-2.5 text-xs sm:text-sm text-slate-200 mb-6">
+              <li class="flex items-start gap-2">
+                <svg class="w-4 h-4 text-gold-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                <span>Shares, Mutual Funds &amp; Property CG</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <svg class="w-4 h-4 text-gold-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                <span>Multiple House Properties &amp; Carry Forward Loss</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <svg class="w-4 h-4 text-gold-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                <span>Company Directors (DIN) &amp; Unlisted Shares</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <svg class="w-4 h-4 text-gold-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                <span>Income &gt; ₹50L (Schedule AL) &amp; ESOPs</span>
+              </li>
+            </ul>
+          </div>
+
+          <a href="https://wa.me/919681730370?text=Hello%20LLA%20(Ledger%20%26%20Law%20Advisory)%2C%20I%20would%20like%20to%20book%20ITR-2%20filing%20for%20Capital%20Gains%20%2F%20Investments%20(Fee%3A%20%E2%82%B91%2C999%20-%20%E2%82%B92%2C999)." 
+             target="_blank" rel="noopener noreferrer"
+             class="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-amber-400 to-gold-500 hover:from-amber-300 hover:to-gold-400 text-navy-950 font-bold text-xs sm:text-sm text-center shadow-gold-glow transition-all flex items-center justify-center gap-2 tap-target">
+            <span>File ITR-2 on WhatsApp</span>
+          </a>
+        </div>
+
+        <!-- CARD 4: ITR-3 -->
+        <div class="bg-white rounded-2xl p-6 sm:p-7 border border-slate-200/90 shadow-sm hover:shadow-executive transition-all flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="px-3 py-1 rounded-lg bg-slate-100 text-navy-900 font-bold text-xs tracking-wide">ITR-3</span>
+              <span class="text-xs font-medium text-indigo-700 bg-indigo-50 px-2.5 py-0.5 rounded-full">Business &amp; F&amp;O</span>
+            </div>
+            <h3 class="text-lg font-bold text-navy-900">Business, F&amp;O &amp; Audit Cases</h3>
+            <p class="text-xs text-slate-500 mt-1">For Proprietors, F&amp;O Traders &amp; Professionals maintaining books.</p>
+            
+            <div class="my-5 pb-5 border-b border-slate-100">
+              <div class="flex items-baseline gap-1">
+                <span class="text-3xl font-extrabold text-navy-900">₹3,499</span>
+                <span class="text-sm font-semibold text-slate-500">– ₹4,999</span>
+              </div>
+              <span class="text-[11px] text-slate-400">Includes P&amp;L &amp; Balance Sheet Prep</span>
+            </div>
+
+            <ul class="space-y-2.5 text-xs sm:text-sm text-slate-600 mb-6">
+              <li class="flex items-start gap-2">
+                <svg class="w-4 h-4 text-gold-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                <span>Futures &amp; Options (F&amp;O) &amp; Intraday Traders</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <svg class="w-4 h-4 text-gold-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                <span>Proprietorship Trading &amp; P&amp;L Account</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <svg class="w-4 h-4 text-gold-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                <span>Balance Sheet &amp; Depreciation Schedule</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <svg class="w-4 h-4 text-gold-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                <span>Partner Remuneration / Interest Income</span>
+              </li>
+            </ul>
+          </div>
+
+          <a href="https://wa.me/919681730370?text=Hello%20LLA%20(Ledger%20%26%20Law%20Advisory)%2C%20I%20would%20like%20to%20book%20ITR-3%20filing%20for%20Business%20%2F%20F%26O%20(Fee%3A%20%E2%82%B93%2C499%20-%20%E2%82%B94%2C999)." 
+             target="_blank" rel="noopener noreferrer"
+             class="w-full py-3 px-4 rounded-xl bg-navy-900 hover:bg-navy-800 text-white font-semibold text-xs sm:text-sm text-center transition-colors flex items-center justify-center gap-2 tap-target">
+            <span>File ITR-3 on WhatsApp</span>
+          </a>
+        </div>
+
+      </div>
+
+      <!-- Additional Add-On Rate Strip -->
+      <div class="mt-10 bg-white rounded-2xl p-6 sm:p-8 border border-slate-200/90 shadow-sm">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 border-b border-slate-100">
+          <div>
+            <h3 class="font-bold text-navy-900 text-lg">Allied Tax, GST &amp; Corporate Compliance Tariff</h3>
+            <p class="text-xs sm:text-sm text-slate-500">End-to-end statutory support handled under Company Secretary supervision.</p>
+          </div>
+          <a href="https://wa.me/919681730370?text=Hello%20LLA%2C%20please%20share%20a%20custom%20quote%20for%20GST%20%2F%20ROC%20%2F%20Corporate%20Compliance." 
+             target="_blank" rel="noopener noreferrer"
+             class="inline-flex items-center gap-2 text-sm font-bold text-gold-600 hover:text-amber-700">
+            <span>Request Custom Corporate Retainer</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+          </a>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 pt-5">
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/60">
+            <span class="text-xs font-semibold text-slate-500">New GST Registration</span>
+            <p class="text-lg font-extrabold text-navy-900 mt-1">₹1,499 <span class="text-xs font-normal text-slate-500">onwards</span></p>
+            <p class="text-xs text-slate-500 mt-1">Complete TRN to GSTIN approval</p>
+          </div>
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/60">
+            <span class="text-xs font-semibold text-slate-500">GST Monthly / QRMP Filing</span>
+            <p class="text-lg font-extrabold text-navy-900 mt-1">₹999<span class="text-xs font-normal text-slate-500">/month</span></p>
+            <p class="text-xs text-slate-500 mt-1">GSTR-1, GSTR-3B &amp; ITC 2B check</p>
+          </div>
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/60">
+            <span class="text-xs font-semibold text-slate-500">Tax Notice / Defective 139(9)</span>
+            <p class="text-lg font-extrabold text-navy-900 mt-1">₹1,499 <span class="text-xs font-normal text-slate-500">onwards</span></p>
+            <p class="text-xs text-slate-500 mt-1">Drafting &amp; e-Proceedings reply</p>
+          </div>
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/60">
+            <span class="text-xs font-semibold text-slate-500">Pvt Ltd / LLP Incorporation</span>
+            <p class="text-lg font-extrabold text-navy-900 mt-1">₹6,999 <span class="text-xs font-normal text-slate-500">+ Govt Fee</span></p>
+            <p class="text-xs text-slate-500 mt-1">SPICe+, MOA, AOA, PAN &amp; TAN</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==================== CS & CORPORATE PRACTICE AREAS ==================== -->
+  <section id="services" class="py-16 sm:py-24 bg-white border-t border-slate-200/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-12 items-center">
+        
+        <div class="lg:col-span-5 space-y-5">
+          <span class="inline-block px-3 py-1 rounded-full bg-amber-50 text-amber-800 border border-amber-200 text-xs font-bold uppercase tracking-wider">
+            The CS Advantage
+          </span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-navy-900 leading-tight">
+            Why Entrust Your Filings to a Company Secretary Practice?
+          </h2>
+          <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+            Taxation and corporate law are deeply intertwined. Unlike automated portals or unverified agents, <strong class="text-navy-900">LLA — Ledger &amp; Law Advisory</strong> brings statutory governance standards to every return.
+          </p>
+
+          <div class="space-y-4 pt-2">
+            <div class="flex items-start gap-3.5">
+              <div class="w-9 h-9 rounded-lg bg-navy-900 text-gold-400 flex items-center justify-center shrink-0 mt-0.5">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+              </div>
+              <div>
+                <h4 class="font-bold text-navy-900 text-sm sm:text-base">Zero-Mismatch AIS / TIS Reconciliation</h4>
+                <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Every dividend, SFT transaction, and TDS entry is cross-checked prior to submission to prevent Sec 143(1) demands.</p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-3.5">
+              <div class="w-9 h-9 rounded-lg bg-navy-900 text-gold-400 flex items-center justify-center shrink-0 mt-0.5">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+              </div>
+              <div>
+                <h4 class="font-bold text-navy-900 text-sm sm:text-base">Strict Fiduciary Confidentiality</h4>
+                <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Your financial statements, PAN credentials, and bank data are handled under strict professional ethics.</p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-3.5">
+              <div class="w-9 h-9 rounded-lg bg-navy-900 text-gold-400 flex items-center justify-center shrink-0 mt-0.5">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 6l3 1m0 0l-3 9a5.002 5.002 0 006.001 0M6 7l3 9M6 7l6-2m6 2l3-1m-3 1l-3 9a5.002 5.002 0 006.001 0M18 7l3 9m-3-9l-6-2m0-2v2m0 16V5m0 16H9m3 0h3"/></svg>
+              </div>
+              <div>
+                <h4 class="font-bold text-navy-900 text-sm sm:text-base">Integrated Tax + MCA/ROC Perspective</h4>
+                <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Ideal for Directors, Startups, and MSMEs needing seamless alignment between Income Tax, GST, and Companies Act filings.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right 2x2 Practice Pillars -->
+        <div class="lg:col-span-7 grid sm:grid-cols-2 gap-5">
+          <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200/80 hover:border-gold-500/60 transition-all">
+            <div class="w-11 h-11 rounded-xl bg-navy-900 text-gold-400 flex items-center justify-center mb-4">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 14l6-6m-5.5.5h.01m4.99 5h.01M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16l3.5-2 3.5 2 3.5-2 3.5 2z"/></svg>
+            </div>
+            <h3 class="font-bold text-navy-900 text-lg">Direct Tax &amp; ITR Advisory</h3>
+            <p class="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed">
+              Filing of ITR-1, ITR-2, ITR-3, ITR-4, Revised/Belated returns, TDS returns (24Q/26Q), Advance Tax computation, and Refund tracking.
+            </p>
+          </div>
+
+          <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200/80 hover:border-gold-500/60 transition-all">
+            <div class="w-11 h-11 rounded-xl bg-navy-900 text-gold-400 flex items-center justify-center mb-4">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
+            </div>
+            <h3 class="font-bold text-navy-900 text-lg">MCA / ROC &amp; Entity Setup</h3>
+            <p class="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed">
+              Private Limited, OPC, and LLP Incorporation, Annual ROC Filings (AOC-4, MGT-7), DIR-3 KYC, Share Transfers, and Secretarial Audits.
+            </p>
+          </div>
+
+          <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200/80 hover:border-gold-500/60 transition-all">
+            <div class="w-11 h-11 rounded-xl bg-navy-900 text-gold-400 flex items-center justify-center mb-4">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"/></svg>
+            </div>
+            <h3 class="font-bold text-navy-900 text-lg">GST Compliance &amp; LUT</h3>
+            <p class="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed">
+              New GST Registration, GSTR-1 &amp; GSTR-3B filings, GSTR-9 Annual Return, Export LUT filing, and GST Cancellation/Revocation.
+            </p>
+          </div>
+
+          <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200/80 hover:border-gold-500/60 transition-all">
+            <div class="w-11 h-11 rounded-xl bg-navy-900 text-gold-400 flex items-center justify-center mb-4">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+            </div>
+            <h3 class="font-bold text-navy-900 text-lg">Notice Representation</h3>
+            <p class="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed">
+              Structured legal responses to Income Tax Intimations u/s 143(1), Defective Return notices u/s 139(9), and GST Show Cause Notices.
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 4-STEP DIGITAL FILING WORKFLOW ==================== -->
+  <section id="process" class="py-16 sm:py-20 bg-navy-900 text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-12 sm:mb-16">
+        <span class="inline-block px-3 py-1 rounded-full glass-dark border border-gold-500/40 text-gold-400 text-xs font-bold uppercase tracking-wider mb-3">
+          100% Paperless Workflow
+        </span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-white">
+          How Your ITR Gets Filed in 4 Simple Steps
+        </h2>
+        <p class="text-slate-300 text-sm sm:text-base mt-3">
+          No office visits required. Complete your entire tax filing seamlessly over WhatsApp from anywhere in India or abroad.
+        </p>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- Step 1 -->
+        <div class="glass-dark rounded-2xl p-6 border border-slate-700/80 relative">
+          <span class="w-9 h-9 rounded-full bg-gold-500 text-navy-950 font-extrabold text-sm flex items-center justify-center mb-4">01</span>
+          <h3 class="font-bold text-lg text-white">Share Documents on WhatsApp</h3>
+          <p class="text-xs sm:text-sm text-slate-300 mt-2 leading-relaxed">
+            Message us at <strong class="text-white">9681730370</strong> and share your PAN, Form 16, or broker/bank statements securely.
+          </p>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="glass-dark rounded-2xl p-6 border border-slate-700/80 relative">
+          <span class="w-9 h-9 rounded-full bg-gold-500 text-navy-950 font-extrabold text-sm flex items-center justify-center mb-4">02</span>
+          <h3 class="font-bold text-lg text-white">AIS/TIS Check &amp; Tax Optimization</h3>
+          <p class="text-xs sm:text-sm text-slate-300 mt-2 leading-relaxed">
+            We reconcile your Form 26AS &amp; AIS, compare Old vs. New Tax Regimes, and prepare a draft computation sheet.
+          </p>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="glass-dark rounded-2xl p-6 border border-slate-700/80 relative">
+          <span class="w-9 h-9 rounded-full bg-gold-500 text-navy-950 font-extrabold text-sm flex items-center justify-center mb-4">03</span>
+          <h3 class="font-bold text-lg text-white">Client Review &amp; Approval</h3>
+          <p class="text-xs sm:text-sm text-slate-300 mt-2 leading-relaxed">
+            You review the tax summary, refundable/payable amount, and approve the draft before final upload.
+          </p>
+        </div>
+
+        <!-- Step 4 -->
+        <div class="glass-dark rounded-2xl p-6 border border-slate-700/80 relative">
+          <span class="w-9 h-9 rounded-full bg-[#25D366] text-navy-950 font-extrabold text-sm flex items-center justify-center mb-4">04</span>
+          <h3 class="font-bold text-lg text-white">E-Filing &amp; ITR-V Acknowledgement</h3>
+          <p class="text-xs sm:text-sm text-slate-300 mt-2 leading-relaxed">
+            We e-file your return, assist with instant Aadhaar OTP e-verification, and send your stamped ITR-V PDF.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FAQ ACCORDION SECTION ==================== -->
+  <section id="faq" class="py-16 sm:py-24 bg-slate-50">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12">
+        <span class="inline-block px-3 py-1 rounded-full bg-navy-900/5 text-navy-900 border border-navy-900/15 text-xs font-bold uppercase tracking-wider mb-3">
+          Clarity &amp; Guidance
+        </span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-navy-900">
+          Frequently Asked Questions
+        </h2>
+      </div>
+
+      <div class="space-y-3.5" id="faqContainer">
+        <!-- FAQ 1 -->
+        <div class="bg-white rounded-2xl border border-slate-200/90 overflow-hidden">
+          <button type="button" onclick="toggleFaq(this)" class="w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-bold text-navy-900 text-sm sm:text-base tap-target">
+            <span>Which ITR form applies to me if I have Salary + Stock Market / Mutual Fund gains?</span>
+            <svg class="w-5 h-5 text-gold-600 shrink-0 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+          </button>
+          <div class="px-6 pb-5 text-xs sm:text-sm text-slate-600 leading-relaxed hidden">
+            If you have any Short-Term or Long-Term Capital Gains from listed equity shares, equity mutual funds, debt funds, or property—even if your salary is below ₹50 Lakhs—you cannot file ITR-1. You must file <strong>ITR-2</strong>. If you also trade in Futures &amp; Options (F&amp;O) or Intraday equity, <strong>ITR-3</strong> is mandatory.
+          </div>
+        </div>
+
+        <!-- FAQ 2 -->
+        <div class="bg-white rounded-2xl border border-slate-200/90 overflow-hidden">
+          <button type="button" onclick="toggleFaq(this)" class="w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-bold text-navy-900 text-sm sm:text-base tap-target">
+            <span>What is the difference between ITR-3 and ITR-4 (Sugam)?</span>
+            <svg class="w-5 h-5 text-gold-600 shrink-0 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+          </button>
+          <div class="px-6 pb-5 text-xs sm:text-sm text-slate-600 leading-relaxed hidden">
+            <strong>ITR-4 (Sugam)</strong> is for Resident Individuals/HUFs opting for the Presumptive Taxation Scheme under Section 44AD (business turnover up to ₹2 Cr / ₹3 Cr) or Section 44ADA (professionals with gross receipts up to ₹50L / ₹75L), where you declare a fixed percentage of turnover as profit without maintaining detailed books. <strong>ITR-3</strong> is required when you maintain regular books of account (Balance Sheet &amp; P&amp;L), earn from F&amp;O trading, hold unlisted shares, or are a Director in a company.
+          </div>
+        </div>
+
+        <!-- FAQ 3 -->
+        <div class="bg-white rounded-2xl border border-slate-200/90 overflow-hidden">
+          <button type="button" onclick="toggleFaq(this)" class="w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-bold text-navy-900 text-sm sm:text-base tap-target">
+            <span>Will you check whether the Old Regime or New Tax Regime saves me more tax?</span>
+            <svg class="w-5 h-5 text-gold-600 shrink-0 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+          </button>
+          <div class="px-6 pb-5 text-xs sm:text-sm text-slate-600 leading-relaxed hidden">
+            Yes, by default! Before filing, we compute your exact tax liability under both the <strong>New Tax Regime (default u/s 115BAC)</strong> and the <strong>Old Tax Regime</strong> (factoring HRA, 80C, 80D, NPS, and Home Loan interest) so you legally pay the lowest possible tax.
+          </div>
+        </div>
+
+        <!-- FAQ 4 -->
+        <div class="bg-white rounded-2xl border border-slate-200/90 overflow-hidden">
+          <button type="button" onclick="toggleFaq(this)" class="w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-bold text-navy-900 text-sm sm:text-base tap-target">
+            <span>How do I send my documents and pay the professional fee?</span>
+            <svg class="w-5 h-5 text-gold-600 shrink-0 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+          </button>
+          <div class="px-6 pb-5 text-xs sm:text-sm text-slate-600 leading-relaxed hidden">
+            Simply tap any <strong>WhatsApp</strong> button on this page to connect with our desk on <strong>+91 79055 91356</strong>. You can share PDFs/documents directly on WhatsApp or email. Once we review your documents and share your draft tax computation, you can pay conveniently via UPI / Bank Transfer before final e-filing.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== EXECUTIVE CONTACT & FOOTER ==================== -->
+  <footer class="bg-navy-950 text-slate-300 border-t border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+      <div class="grid md:grid-cols-12 gap-10 pb-10 border-b border-slate-800">
+        
+        <!-- Brand Info -->
+        <div class="md:col-span-5 space-y-4">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-navy-900 flex items-center justify-center border border-gold-500/40">
+              <svg class="w-6 h-6 text-gold-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3v18" />
+                <path d="M5 7h14" />
+                <path d="M5 7l-2.5 6h5L5 7z" />
+                <path d="M19 7l-2.5 6h5L19 7z" />
+                <path d="M8 21h8" />
+              </svg>
+            </div>
+            <div>
+              <span class="font-serif text-xl font-bold text-white block leading-none">LLA</span>
+              <span class="text-xs font-semibold uppercase tracking-widest text-gold-400">Ledger &amp; Law Advisory</span>
+            </div>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-400 leading-relaxed max-w-sm">
+            A Company Secretary (CS) led Taxation, GST, and Corporate Regulatory Advisory practice committed to accurate filings, timely compliance, and transparent pricing.
+          </p>
+          <div class="pt-1">
+            <a href="https://wa.me/919681730370?text=Hello%20LLA%20(Ledger%20%26%20Law%20Advisory)%2C%20I%20would%20like%20to%20consult%20regarding%20tax%20filing." 
+               target="_blank" rel="noopener noreferrer"
+               class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#25D366]/15 hover:bg-[#25D366]/25 text-[#25D366] border border-[#25D366]/30 text-sm font-semibold transition-colors">
+              <span>WhatsApp Desk: +91 79055 91356</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="md:col-span-3 space-y-3">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-white">ITR Filing Services</h4>
+          <ul class="space-y-2 text-xs sm:text-sm text-slate-400">
+            <li><a href="#pricing" class="hover:text-gold-400 transition-colors">ITR-1 (Sahaj) — Salaried</a></li>
+            <li><a href="#pricing" class="hover:text-gold-400 transition-colors">ITR-2 — Capital Gains &amp; NRI</a></li>
+            <li><a href="#pricing" class="hover:text-gold-400 transition-colors">ITR-3 — Business &amp; F&amp;O</a></li>
+            <li><a href="#pricing" class="hover:text-gold-400 transition-colors">ITR-4 (Sugam) — Presumptive</a></li>
+            <li><a href="#itr-finder" class="hover:text-gold-400 transition-colors">Interactive ITR Finder</a></li>
+          </ul>
+        </div>
+
+        <!-- Contact & Hours -->
+        <div class="md:col-span-4 space-y-3">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-white">Direct Consultation</h4>
+          <ul class="space-y-2.5 text-xs sm:text-sm text-slate-400">
+            <li class="flex items-center gap-2.5">
+              <span class="text-gold-400 font-bold">Phone / WA:</span>
+              <a href="tel:+919681730370" class="text-white font-semibold hover:text-gold-400">+91 79055 91356</a>
+            </li>
+            <li class="flex items-center gap-2.5">
+              <span class="text-gold-400 font-bold">Hours:</span>
+              <span>Mon – Sat: 10:00 AM – 8:00 PM IST</span>
+            </li>
+            <li class="flex items-center gap-2.5">
+              <span class="text-gold-400 font-bold">Coverage:</span>
+              <span>Pan-India Digital E-Filing Support</span>
+            </li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-slate-500">
+        <p>© <span id="yearSpan"></span> LLA — Ledger &amp; Law Advisory. All rights reserved.</p>
+        <p class="text-center sm:text-right max-w-xl">
+          Disclaimer: Fees displayed are standard starting professional estimates and may vary based on transaction volume, audit applicability, or notice complexity.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== FLOATING WHATSAPP ACTION BUTTON (9681730370) ==================== -->
+  <a href="https://wa.me/919681730370?text=Hello%20LLA%20(Ledger%20%26%20Law%20Advisory)%2C%20I%20need%20help%20with%20ITR%20%2F%20Tax%20Compliance." 
+     target="_blank" rel="noopener noreferrer"
+     aria-label="Chat on WhatsApp"
+     class="fixed right-4 bottom-20 md:bottom-7 md:right-7 z-50 w-14 h-14 rounded-full bg-[#25D366] hover:bg-[#20bd5a] text-white shadow-2xl flex items-center justify-center whatsapp-pulse transition-transform hover:scale-105">
+    <svg class="w-7 h-7" fill="currentColor" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zM12 2C6.477 2 2 6.477 2 12c0 1.89.525 3.66 1.438 5.168L2 22l4.978-1.418C8.445 21.468 10.163 22 12 22c5.523 0 10-4.477 10-10S17.523 2 12 2z"/></svg>
+  </a>
+
+  <!-- ==================== NATIVE-LIKE MOBILE BOTTOM NAVIGATION BAR (APK READY) ==================== -->
+  <nav class="md:hidden fixed bottom-0 inset-x-0 z-40 glass-nav border-t border-slate-200/90 safe-bottom shadow-[0_-4px_20px_rgba(0,0,0,0.06)]">
+    <div class="grid grid-cols-4 h-16">
+      <a href="#itr-finder" class="flex flex-col items-center justify-center gap-1 text-slate-600 hover:text-navy-900 active:text-navy-900">
+        <svg class="w-5 h-5 text-gold-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
+        <span class="text-[10px] font-semibold">ITR Finder</span>
+      </a>
+
+      <a href="#pricing" class="flex flex-col items-center justify-center gap-1 text-slate-600 hover:text-navy-900 active:text-navy-900">
+        <svg class="w-5 h-5 text-navy-900" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        <span class="text-[10px] font-semibold">Rate Card</span>
+      </a>
+
+      <button type="button" onclick="openChecklistModal()" class="flex flex-col items-center justify-center gap-1 text-slate-600 hover:text-navy-900 active:text-navy-900">
+        <svg class="w-5 h-5 text-navy-900" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
+        <span class="text-[10px] font-semibold">Checklist</span>
+      </button>
+
+      <a href="https://wa.me/919681730370?text=Hello%20LLA%20(Ledger%20%26%20Law%20Advisory)%2C%20I%20would%20like%20to%20consult%20about%20my%20ITR%20filing." 
+         target="_blank" rel="noopener noreferrer"
+         class="flex flex-col items-center justify-center gap-1 text-[#16a34a] font-bold">
+        <svg class="w-5 h-5 text-[#25D366]" fill="currentColor" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zM12 2C6.477 2 2 6.477 2 12c0 1.89.525 3.66 1.438 5.168L2 22l4.978-1.418C8.445 21.468 10.163 22 12 22c5.523 0 10-4.477 10-10S17.523 2 12 2z"/></svg>
+        <span class="text-[10px]">WhatsApp</span>
+      </a>
+    </div>
+  </nav>
+
+  <!-- ==================== DOCUMENT CHECKLIST DRAWER / MODAL ==================== -->
+  <div id="checklistModal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-navy-950/70 backdrop-blur-sm p-0 sm:p-4">
+    <div class="bg-white w-full sm:max-w-lg rounded-t-3xl sm:rounded-2xl p-6 sm:p-7 shadow-2xl border border-slate-200 max-h-[88vh] overflow-y-auto">
+      <div class="flex items-center justify-between pb-4 border-b border-slate-100">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-gold-600">LLA Quick Reference</span>
+          <h3 class="font-serif text-xl font-bold text-navy-900">ITR Document Checklist</h3>
+        </div>
+        <button type="button" onclick="closeChecklistModal()" class="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <div class="py-4 space-y-4 text-xs sm:text-sm text-slate-600">
+        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/70">
+          <p class="font-bold text-navy-900 mb-1">1. Mandatory KYC (All ITRs)</p>
+          <p>PAN Card, Aadhaar Card (linked), Active Bank Account Number + IFSC (for refund), Mobile &amp; Email linked with IT Portal.</p>
+        </div>
+
+        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/70">
+          <p class="font-bold text-navy-900 mb-1">2. Salaried &amp; Deductions (ITR-1 / ITR-2)</p>
+          <p>Form 16 (Part A &amp; B), Salary Slips, Home Loan Interest Certificate, LIC / PPF / ELSS / Mediclaim (80D) receipts, Donation receipts (80G).</p>
+        </div>
+
+        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/70">
+          <p class="font-bold text-navy-900 mb-1">3. Investments &amp; Capital Gains (ITR-2 / ITR-3)</p>
+          <p>Annual Capital Gains Statement from Zerodha, Groww, Upstox, CAMS/KFintech, Property Purchase/Sale Deeds &amp; Stamp Duty receipts.</p>
+        </div>
+
+        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/70">
+          <p class="font-bold text-navy-900 mb-1">4. Business / Profession (ITR-3 / ITR-4)</p>
+          <p>12-Month Bank Statements, GST Returns summary, Sales/Receipts register, Expense vouchers &amp; F&amp;O Broker Tax P&amp;L report.</p>
+        </div>
+      </div>
+
+      <div class="pt-3 flex flex-col sm:flex-row gap-2.5">
+        <button type="button" onclick="copyChecklistText()" id="copyBtn" class="flex-1 py-3 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-navy-900 font-semibold text-xs sm:text-sm transition-colors tap-target">
+          Copy Checklist
+        </button>
+        <a href="https://wa.me/919681730370?text=Hello%20LLA%20(Ledger%20%26%20Law%20Advisory)%2C%20I%20have%20my%20ITR%20documents%20ready%20and%20want%20to%20start%20filing." 
+           target="_blank" rel="noopener noreferrer"
+           class="flex-1 py-3 px-4 rounded-xl bg-[#25D366] hover:bg-[#20bd5a] text-navy-950 font-bold text-xs sm:text-sm text-center transition-colors tap-target flex items-center justify-center">
+          Share Docs on WhatsApp
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== JAVASCRIPT LOGIC (PWA MANIFEST, WIZARD, WHATSAPP) ==================== -->
+  <script>
+    const WHATSAPP_NUMBER = '919681730370';
+
+    // 1. Set Current Year
+    document.getElementById('yearSpan').textContent = new Date().getFullYear();
+
+    // 2. Generate Inline Web App Manifest (Ready for PWA / Android TWA / Capacitor APK)
+    (function injectPWAManifest() {
+      try {
+        const manifest = {
+          name: "LLA — Ledger & Law Advisory",
+          short_name: "LLA Advisory",
+          description: "CS-Led Income Tax Return (ITR 1-4), GST & Corporate Compliance Practice",
+          start_url: "./",
+          display: "standalone",
+          background_color: "#0A192F",
+          theme_color: "#0A192F",
+          orientation: "portrait-primary",
+          icons: [
+            {
+              src: "data:image/svg+xml;utf8," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="110" fill="#0A192F"/><text x="50%" y="56%" dominant-baseline="middle" text-anchor="middle" fill="#C59B27" font-family="Georgia, serif" font-weight="bold" font-size="210">LLA</text></svg>'),
+              sizes: "512x512",
+              type: "image/svg+xml",
+              purpose: "any maskable"
+            }
+          ]
+        };
+        const blob = new Blob([JSON.stringify(manifest)], { type: 'application/json' });
+        const manifestURL = URL.createObjectURL(blob);
+        document.getElementById('pwa-manifest').setAttribute('href', manifestURL);
+      } catch (e) {
+        console.warn('Manifest injection skipped:', e);
+      }
+    })();
+
+    // 3. Hero Quick Inquiry Form -> Pre-filled WhatsApp Redirect
+    function handleHeroInquiry(event) {
+      event.preventDefault();
+      const name = document.getElementById('clientName').value.trim();
+      const service = document.getElementById('serviceSelect').value;
+      const note = document.getElementById('clientQuery').value.trim();
+
+      let message = `Hello *LLA — Ledger & Law Advisory*,\n\n`;
+      message += `*Name:* ${name}\n`;
+      message += `*Service Needed:* ${service}\n`;
+      if (note) {
+        message += `*Details:* ${note}\n`;
+      }
+      message += `\nPlease guide me with the document checklist and filing process.`;
+
+      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+      window.open(url, '_blank', 'noopener,noreferrer');
+    }
+
+    // 4. Interactive ITR & Fee Estimator Wizard Logic
+    function calculateITR() {
+      const checked = Array.from(document.querySelectorAll('#incomeOptions input[type="checkbox"]:checked')).map(cb => cb.value);
+
+      // Highlight selected cards visually
+      document.querySelectorAll('.income-card').forEach(card => {
+        const input = card.querySelector('input');
+        if (input.checked) {
+          card.classList.add('border-navy-900', 'bg-amber-50/40');
+          card.classList.remove('border-slate-200', 'bg-white');
+        } else {
+          card.classList.remove('border-navy-900', 'bg-amber-50/40');
+          card.classList.add('border-slate-200', 'bg-white');
+        }
+      });
+
+      let formTitle = 'ITR-1 (Sahaj)';
+      let badge = 'Salaried Plan';
+      let fee = '₹799 – ₹999';
+      let desc = 'Applicable for Resident Individuals having total income up to ₹50 Lakhs from Salary, Pension, One House Property, and Other Sources (Interest/Dividend).';
+      let docs = [
+        'PAN, Aadhaar & Bank Account Details',
+        'Form 16 (Part A & Part B) from Employer',
+        'Form 26AS, AIS & TIS Statements',
+        'Tax Saving Proofs (80C, 80D, Home Loan Cert.)'
+      ];
+
+      // Precedence Rules per Income Tax Act:
+      // Rule 1: Regular Business / F&O Trading -> ITR-3
+      if (checked.includes('business_fno')) {
+        formTitle = 'ITR-3';
+        badge = 'Business & F&O';
+        fee = '₹3,499 – ₹4,999';
+        desc = 'Mandatory for Individuals/HUFs earning from Futures & Options (F&O), Intraday trading, or Proprietorship Businesses maintaining regular Books of Account.';
+        docs = [
+          'Broker Tax P&L Statement (F&O / Intraday)',
+          '12-Month Business Bank Statements',
+          'GST Returns Summary & Expense Vouchers',
+          'Form 26AS, AIS/TIS & Balance Sheet Details'
+        ];
+      }
+      // Rule 2: Presumptive Business (44AD/44ADA)
+      // Note: If Presumptive + Capital Gains / Multi House / Director / >50L -> ITR-3 applies
+      else if (checked.includes('presumptive')) {
+        if (checked.includes('capital_gains') || checked.includes('multi_house') || checked.includes('foreign_director') || checked.includes('above_50l')) {
+          formTitle = 'ITR-3';
+          badge = 'Business + Capital Gains';
+          fee = '₹3,499 – ₹4,999';
+          desc = 'Since you have presumptive business/freelance income combined with Capital Gains, Multiple Properties, or Income > ₹50L, ITR-3 is legally required.';
+          docs = [
+            'Gross Business / Freelance Receipts & Bank Statement',
+            'Capital Gains Tax P&L Statement (Shares/MF)',
+            'Form 16 (if also salaried) & AIS/TIS',
+            'Tax Saving Investment Proofs'
+          ];
+        } else {
+          formTitle = 'ITR-4 (Sugam)';
+          badge = 'Presumptive 44AD/ADA';
+          fee = '₹1,499 – ₹1,999';
+          desc = 'Ideal for Freelancers, Consultants (Sec 44ADA) and Small Businesses/Traders (Sec 44AD) opting for presumptive taxation with total income up to ₹50 Lakhs.';
+          docs = [
+            'Bank Statements showing Business/Freelance Receipts',
+            'GST Turnover Summary (if GST registered)',
+            'Form 16 (if also drawing salary) & AIS/TIS',
+            'PAN, Aadhaar & Deduction Proofs (80C/80D)'
+          ];
+        }
+      }
+      // Rule 3: Capital Gains, Multiple Houses, Director/Unlisted Shares, or Income > 50L -> ITR-2
+      else if (
+        checked.includes('capital_gains') ||
+        checked.includes('multi_house') ||
+        checked.includes('foreign_director') ||
+        checked.includes('above_50l')
+      ) {
+        formTitle = 'ITR-2';
+        badge = 'Investors & High Income';
+        fee = '₹1,999 – ₹2,999';
+        desc = 'Mandatory for Individuals & HUFs with Capital Gains (Stocks, Mutual Funds, Property), more than one house property, DIN Directorship, or total income exceeding ₹50 Lakhs.';
+        docs = [
+          'Broker Capital Gains P&L (Zerodha, Groww, CAMS, etc.)',
+          'Form 16 & Home Loan / Rental Details',
+          'Form 26AS, AIS & TIS Statements',
+          'Schedule AL Asset Details (if income > ₹50L)'
+        ];
+      }
+
+      // Update UI
+      document.getElementById('wizardFormTitle').textContent = formTitle;
+      document.getElementById('wizardBadge').textContent = badge;
+      document.getElementById('wizardFee').textContent = fee;
+      document.getElementById('wizardDescription').textContent = desc;
+      document.getElementById('wizardBtnText').textContent = `Book ${formTitle} on WhatsApp`;
+
+      const docsList = document.getElementById('wizardDocs');
+      docsList.innerHTML = docs.map(d => `<li class="flex items-center gap-2"><span class="text-gold-400">✓</span> ${d}</li>`).join('');
+
+      // Update WhatsApp URL with selected profile
+      const profileLabels = checked.length > 0 ? checked.join(', ') : 'salaried';
+      const waMsg = `Hello *LLA — Ledger & Law Advisory*,\n\nI used the ITR Finder on your website:\n• *Recommended Form:* ${formTitle}\n• *Estimated Fee:* ${fee}\n• *Income Profile:* ${profileLabels}\n\nPlease help me get started with my filing.`;
+      document.getElementById('wizardWhatsAppBtn').href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(waMsg)}`;
+    }
+
+    function resetWizard() {
+      document.querySelectorAll('#incomeOptions input[type="checkbox"]').forEach((cb, idx) => {
+        cb.checked = idx === 0;
+      });
+      calculateITR();
+    }
+
+    // Initialize wizard state on load
+    calculateITR();
+
+    // 5. FAQ Accordion Toggle
+    function toggleFaq(button) {
+      const content = button.nextElementSibling;
+      const icon = button.querySelector('svg');
+      const isHidden = content.classList.contains('hidden');
+
+      // Close all others for clean UX
+      document.querySelectorAll('#faqContainer > div > div').forEach(el => el.classList.add('hidden'));
+      document.querySelectorAll('#faqContainer button svg').forEach(svg => svg.classList.remove('rotate-180'));
+
+      if (isHidden) {
+        content.classList.remove('hidden');
+        icon.classList.add('rotate-180');
+      }
+    }
+
+    // 6. Document Checklist Modal Controls
+    function openChecklistModal() {
+      const modal = document.getElementById('checklistModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeChecklistModal() {
+      const modal = document.getElementById('checklistModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    // Close modal on backdrop click
+    document.getElementById('checklistModal').addEventListener('click', function(e) {
+      if (e.target === this) closeChecklistModal();
+    });
+
+    // Copy Checklist using execCommand fallback (iFrame & WebView safe)
+    function copyChecklistText() {
+      const text = `LLA — Ledger & Law Advisory | ITR Document Checklist:\n1. PAN, Aadhaar & Active Bank Account + IFSC\n2. Form 16 (Part A & B) / Salary Slips\n3. Form 26AS, AIS & TIS Statements\n4. Deduction Proofs (80C, 80D, Home Loan Cert.)\n5. Capital Gains Statement (Stocks/Mutual Funds/Property)\n6. Bank Statements & GST Summary (for ITR-3/ITR-4)\n\nSend documents on WhatsApp: +91 79055 91356`;
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        const btn = document.getElementById('copyBtn');
+        const originalText = btn.textContent;
+        btn.textContent = 'Copied to Clipboard ✓';
+        btn.classList.add('bg-emerald-100', 'text-emerald-800');
+        setTimeout(() => {
+          btn.textContent = originalText;
+          btn.classList.remove('bg-emerald-100', 'text-emerald-800');
+        }, 2200);
+      } catch (err) {
+        console.warn('Copy failed', err);
+      }
+      document.body.removeChild(textarea);
+    }
+  </script>
+</body>
+</html>
